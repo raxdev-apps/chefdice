@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://raxdev-apps.github.io/chefdice/sitemap.xml

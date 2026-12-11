@@ -1,0 +1,11 @@
+Priloženo imaš verzijo 2.0 aplikacije »Kaj skuhati zdaj?« (zip). Preberi README.md in NACRT-3.0.md (dopolnitev na vrhu načrta ima prednost) ter celotno kodo.
+Nato dopelji aplikacijo do verzije 3.0 po fazah A–F:
+ A) knjižnica 300 receptov in ~150 sestavin, vse 100 % prevedeno v 7 jezikov (sl, en, hr, de, es, it, fr); podatke razbij v data/ in i18n/ z lenim nalaganjem;
+ B) velik grafični upgrade za svetovni trg (lastne SVG ilustracije, maskota, gibanje, bento postavitev, način kuhanja 2.0, RTL-pripravljen CSS);
+ C) funkcije za rast in zadrževanje (shramba, recept dneva, glasovno upravljanje, porcije in enote, boljše deljenje);
+ D) tehnična kakovost in PWA (brez Tailwind CDN, lokalne pisave, PNG ikone, Lighthouse ≥ 90, dostopnost);
+ E) dodatni jeziki (ena datoteka na jezik, vsak 100 % pokrit);
+ F) profesionalna predstran z wau učinkom in SEO (D8).
+Vključi tudi: lokalni profil z uvodnim izborom (prehrana, izogibanje, cilji), filtre po obroku (zajtrk, malica, kosilo, večerja …) in cilju (zdravo-lahko, vegansko, beljakovinsko …) ter wau gumb »Presenet me« (D5–D7).
+Delaj v sejah, recepte piši in prevajaj v serijah po 25 z QA skripto po vsaki seriji. Na začetku seje preberi README.md, CHANGELOG.md in STATUS.md; ob koncu posodobi STATUS.md in CHANGELOG.md.
+Ne spraševaj po nepotrebnem: odločaj sam in predpostavke zapiši v CHANGELOG.md. Na koncu dostavi kaj-skuhati-zdaj-v3.0.zip.

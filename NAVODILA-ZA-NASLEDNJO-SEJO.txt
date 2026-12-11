@@ -1,0 +1,17 @@
+CHEFDICE 3.0.0 — NAVODILA ZA NASLEDNJO SEJO
+==========================================
+Nalozi zadnji zip (chefdice-v3.0.zip) v nov klepet in prilepi enega od spodnjih pozivov.
+
+SEJA 3.1 — PRIJAVA RAXDEV
+"Prilagam ChefDice v3.0. Povezi prijavo z Google prek RAXDEV (Supabase, isti projekt kot ostale RAXDEV aplikacije): Account.signIn/signOut v app.js, shranjevanje P (priljubljene, shramba, profil, XP, nakupovalni seznam) v oblak, zdruzevanje z lokalnimi podatki ob prvi prijavi. Ne spreminjaj receptov. Testi: check-i18n, test-engine --strict, smoke.js. Verzija 3.1.0, artifact + zip, navodila v chat."
+
+SEJA 3.2 — VEC JEZIKOV
+"Prilagam ChefDice v3.x. Dodaj jezike pt, pl, nl, tr (ui + recipes), vsak naj prestane check-i18n 100 %. Verzija 3.2.0, artifact + zip, navodila v chat."
+
+SEJA 3.3 — PLAY STORE
+"Prilagam ChefDice v3.x. Pripravi TWA (Bubblewrap) za Google Play iz https://raxdev-apps.github.io/chefdice/, assetlinks.json, posnetke zaslona in opis trgovine v sl/en. Navodila v chat."
+
+PRED VSAKO IZDAJO: spremeni APP_VERSION (app.js) in VERSION (sw.js), pozeni
+  node tools/check-i18n.js
+  node tools/test-engine.js --strict
+  python3 -m http.server 8080 & node tools/smoke.js
