@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="sl" dir="ltr" data-theme="apricot">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ea580c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>ChefDice</title>
+<meta name="claude:search" content="A recipe idea app with a dice roll for random meals: pick up to six ingredients you have at home and get three meal ideas with time, estimated calories and step-by-step cooking mode. Filters for meal and diet, five colour themes, seven languages. Similar to a fridge-to-recipe finder.">
+<!-- ChefDice (ex Kaj skuhati zdaj?) v3.0.1 (seja 5: 168 receptov, tok + kocke) -->
+<meta name="description" content="Povej, kaj imaš doma. Ideje v 10 sekundah.">
+<meta property="og:title" content="ChefDice"><meta property="og:description" content="Povej, kaj imaš doma. Ideje v 10 sekundah."><meta property="og:type" content="website"><meta property="og:url" content="https://raxdev-apps.github.io/chefdice/"><meta property="og:image" content="https://raxdev-apps.github.io/chefdice/img/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="RAXDEV"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://raxdev-apps.github.io/chefdice/img/og-image.jpg">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png"><link rel="canonical" href="https://raxdev-apps.github.io/chefdice/">
+<link rel="stylesheet" href="styles.css">
+<link rel="preload" href="data/recipes.json" as="fetch" crossorigin>
+<link rel="preload" href="data/ingredients.json" as="fetch" crossorigin>
+<link rel="preload" href="icons.svg" as="fetch" crossorigin>
+</head>
+<body>
+<div id="app"><div class="splash" role="status"><b>🍳</b><span>…</span></div></div>
+<div id="modal"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:2rem;text-align:center">ChefDice potrebuje JavaScript.</p></noscript>
+<script src="engine.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
