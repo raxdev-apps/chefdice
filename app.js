@@ -84,6 +84,7 @@ let mx = innerWidth / 2, my = innerHeight * .62;
 const FLY = ['paradiznik', 'sir', 'korenje', 'jajca', 'avokado', 'gobe', 'limona', 'testenine', 'jagode', 'piscanec', 'paprika', 'brokoli', 'banana', 'kruh'];
 function viewLand() {
   return `<main class="land">
+  <div style="position:absolute;top:12px;inset-inline-end:12px;z-index:30"><span data-rx-slot></span></div>
   <div id="pan" style="left:${mx}px;top:${my}px" aria-hidden="true">${dish(0)}</div>
   ${FLY.map((x, k) => `<span class="fly" aria-hidden="true" style="inset-inline-start:${k % 2 ? 74 + (k * 7) % 20 : 2 + (k * 13) % 20}%;inset-block-start:${(k * 53) % 86 + 3}%;transform:translate(calc(var(--px,0)*${(k % 3 + 1) * -26}px),calc(var(--py,0)*${(k % 3 + 1) * -26}px))"><span style="font-size:${1.8 + k % 3 * .8}rem;opacity:${.5 + k % 3 * .15};--d:${3 + k % 3}s;--dl:${k * .35}s;${k % 4 === 0 ? 'filter:blur(2px)' : ''}">${ic(x)}</span></span>`).join('')}
   <div class="land-hero" style="position:relative;z-index:2">
@@ -110,7 +111,7 @@ function viewLand() {
 const appbar = () => `<header class="appbar"><button data-act="home" class="logo" aria-label="${t('app')} — by RAXDEV"><i aria-hidden="true">${dish(0)}</i><span class="lg-t"><b>${t('app')}</b><small>by RAXDEV</small></span></button><span class="grow"></span>
  ${UNLOCK_ALL ? '' : `<button data-act="openPro" class="chip sm ${P.pro ? 'on' : ''}">${P.pro ? '★ Pro' : t('free')}</button>`}
  <button data-act="openLang" class="icon-btn" aria-label="${t('lang')}">${LANGS.find(x => x[0] === P.lang)[1]}</button>
- <button data-act="cyc" class="icon-btn" aria-label="${t('theme')}">🎨</button></header>`;
+ <button data-act="cyc" class="icon-btn" aria-label="${t('theme')}">🎨</button><span data-rx-slot></span></header>`;
 const nav = () => {
   const it = [['sel', uic('basket', '🧺'), t('ings')], ['res', uic('bulb', '💡'), t('ideas')], ['list', uic('heart', '❤️'), t('saved')], ['set', uic('gear', '⚙️'), t('settings')]];
   return `<nav class="nav glass surface" aria-label="Menu">${it.map(([k, i, l]) => `<button data-act="nav" data-k="${k}" ${S.view === k ? 'aria-current="page"' : ''}><b aria-hidden="true">${i}</b><span>${l}</span>${k === 'list' && P.shop.filter(x => !x.d).length ? `<i class="badge">${P.shop.filter(x => !x.d).length}</i>` : ''}</button>`).join('')}</nav>`;
