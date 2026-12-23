@@ -278,7 +278,7 @@ function setCi(i) {
   if (i === n + 1 && prev !== i) finishCook();
 }
 function finishCook() {
-  if (!S.rewarded) reward();
+  if (!S.rewarded) { reward(); RX.cooked(S.cook); }
   const m = $('.done-m'); setTimeout(() => { const r = m && m.getBoundingClientRect(); conf(innerWidth / 2, r ? r.top + r.height / 2 : innerHeight * .4, 140); }, 260);
   haptic([30, 40, 30, 40, 60]);
 }
@@ -307,7 +307,7 @@ function openSettings() {
   <h3>${t('look')}</h3><div class="seg">${['play', 'pro'].map(k => `<button data-act="look" data-k="${k}" aria-pressed="${P.look === k}">${t(k === 'play' ? 'lookPlay' : 'lookPro')}</button>`).join('')}</div>
   <h3>${t('theme')}</h3><div class="row wrap">${THEMES.map((k, n) => `<button data-act="theme" data-k="${k}" class="chip ${curTheme() === k ? 'on' : ''}"><i class="swatch" style="inline-size:1.1rem;block-size:1.1rem;border-width:2px;background:${THC[k]}"></i>${thNames()[n]}</button>`).join('')}</div>
   <h3>${t('units')}</h3><div class="seg">${['metric', 'imperial'].map((u, n) => `<button data-act="units" data-u="${u}" aria-pressed="${P.units === u}">${t('unitNames')[n]}</button>`).join('')}</div>
-  <h3>${t('profile')}</h3><div class="row wrap"><button data-act="profile" class="chip">👤 ${t('profile')}</button><button data-act="login" class="chip">🔐 ${t('login')} <span class="tag">${t('soon')}</span></button></div>
+  <h3>${t('profile')}</h3><div class="row wrap"><button data-act="profile" class="chip">👤 ${t('profile')}</button><button data-act="login" class="chip">🔐 ${t('login')} <span class="tag">${t('soon')}</span></button>${RX.ok() ? `<button data-act="rxshop" class="chip">💎 ${P.lang === 'sl' ? 'Trgovina' : P.lang === 'hr' ? 'Trgovina' : 'Shop'} · mRX · RX · 💎</button>` : ''}</div>
   <p class="mut" style="font-size:.82rem;margin-block-start:1.2rem">🔒 ${t('privacy')}<br>${t('allergen')}<br>${t('version')} ${APP_VERSION}</p>`);
   if (y) $('#modal .sheet').scrollTop = y;
 }
@@ -484,7 +484,7 @@ function reveal() {
   setTimeout(() => conf(innerWidth / 2, b ? b.top + 40 : innerHeight * .5, 70), 200);
   P.rolls = (P.rolls || 0) + 1;
   const d = new Date(), day = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
-  if (P.rollDay !== day) { P.rollDay = day; P.xp += 5; setTimeout(() => { toast('🎁 ' + t('daily')); conf(innerWidth / 2, innerHeight * .3, 90); }, 700); }
+  if (P.rollDay !== day) { P.rollDay = day; P.xp += 5; RX.daily(); setTimeout(() => { toast('🎁 ' + t('daily')); conf(innerWidth / 2, innerHeight * .3, 90); }, 700); }
   save();
 }
 let tickIv = 0;
@@ -562,6 +562,7 @@ const A = {
   onbskip: () => { P.onb = 1; save(); S.view = 'meal'; render(); },
   profile: () => { closeModal(); S.onbEdit = 1; S.back = S.view === 'onb' ? 'meal' : S.view; S.view = 'onb'; render(); },
   login: () => Account.signIn(),
+  rxshop: () => { closeModal(); RX.open(); },
   daycook: d => { const r = Engine.byId(d.id); S.sel = r.ing.map(x => x[0]).slice(0, 6); S.res = [Engine.score(r, S.sel, S.goals)]; S.shown = new Set([r.id]); S.relax = []; S.view = 'res'; S.anim = 1; render(); },
   pantryadd: () => { if (!S.sel.length) return; const n = S.sel.filter(i => Engine.ing[i] && !P.pantry.includes(i)); P.pantry = [...P.pantry, ...n]; save(); toast('🧺 +' + n.length + ' · ' + t('pantry')); if (S.view === 'sel') render(); },
   pantryuse: () => { if (!P.pantry.length) return; const a = [...P.pantry].sort(() => Math.random() - .5).slice(0, 5); S.sel = a; S.shown = new Set(); S.view = 'sel'; render(); generate(); },

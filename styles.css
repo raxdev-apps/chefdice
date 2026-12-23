@@ -426,3 +426,8 @@ ol.steps{margin:.3rem 0 0;padding-inline-start:1.3rem;display:grid;gap:.4rem;fon
 @media (max-width:380px){.how{grid-template-columns:1fr}.how li{flex-direction:row;text-align:start;gap:.7rem;padding:.6rem .8rem}.how .hn{position:static}.how .hm{block-size:auto}.how li>.mut{flex-basis:100%}.stats{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){.scroll-cue,.art-strip .art{animation:none}}
 [data-look=pro] .art-strip .art{animation:none}
+
+/* RAXDEV: kupljen ali prislužen videz (rx.js) */
+[data-rx-dice="1"] .reel{outline:3px solid #f0c24b;outline-offset:2px;box-shadow:0 0 0 7px #a8700e33,0 0 26px 4px #f0c24b88}
+[data-rx-dice="1"] .rollgo{background:linear-gradient(180deg,#ffe88f,#e5b23a);color:#2a1c00}
+[data-rx-cook="1"] .ck-dish .art-w{border-radius:50%;box-shadow:0 0 0 6px #f0c24b,0 0 0 9px #a8700e,0 0 34px 6px #f0c24b66}

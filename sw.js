@@ -1,6 +1,6 @@
 /* Service worker — ChefDice by RAXDEV. Change VERSION on every release. */
-const VERSION = '3.0.2', C = 'chefdice-' + VERSION;
-const SHELL = ['./', 'index.html', 'styles.css', 'engine.js', 'art.js', 'app.js', 'icons.svg', 'manifest.webmanifest', 'icon.svg', 'img/icon-192.png', 'img/icon-512.png', 'data/recipes.json', 'data/ingredients.json'];
+const VERSION = '3.0.3', C = 'chefdice-' + VERSION;
+const SHELL = ['./', 'index.html', 'styles.css', 'engine.js', 'art.js', 'app.js', 'rx.js', 'icons.svg', 'manifest.webmanifest', 'icon.svg', 'img/icon-192.png', 'img/icon-512.png', 'data/recipes.json', 'data/ingredients.json'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });

@@ -18,9 +18,11 @@
 <link rel="preload" href="icons.svg" as="fetch" crossorigin>
 <!-- RAXDEV Cloud: ena Google prijava, meni aplikacij in shranjevanje v oblak (mora biti pred kodo aplikacije) -->
 <script src="/assets/rx-cloud/rx-cloud.js"></script>
+<script src="/assets/rx-cloud/rx-shop.js?v=1.2"></script>
 <script>if (window.RXCloud) RXCloud.init({ app: 'chefdice', compact: true, size: 38, slot: '[data-rx-slot]', theme: 'bg',
-  keys: ['ksz'],
-  isEmpty: function (s) { try { var p = JSON.parse(s.ksz || '{}'); return !(p.xp || (p.favs || []).length || (p.shop || []).length || (p.pantry || []).length || (p.goals || []).length || p.onb); } catch (e) { return false; } } });</script>
+  keys: ['ksz', 'chefdice_rx1'],
+  unpack: function (c, l) { return window.RXShop ? RXShop.cloudJoin('chefdice_rx1', c, l) : c; },
+  isEmpty: function (s) { if (window.RXShop) RXShop.cloudSeen('chefdice_rx1', s); try { var p = JSON.parse(s.ksz || '{}'); return !(p.xp || (p.favs || []).length || (p.shop || []).length || (p.pantry || []).length || (p.goals || []).length || p.onb); } catch (e) { return false; } } });</script>
 </head>
 <body>
 <div id="app"><div class="splash" role="status"><b>🍳</b><span>…</span></div></div>
@@ -30,5 +32,6 @@
 <script src="engine.js"></script>
 <script src="art.js"></script>
 <script src="app.js"></script>
+<script src="rx.js"></script>
 </body>
 </html>
