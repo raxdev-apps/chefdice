@@ -9,8 +9,8 @@ const RX = (() => {
   // prekinjen niz: zadnjič kuhano pred 2 do 4 dnevi
   const lost = () => P.streak >= 2 && P.lastDay && P.lastDay < day(1) && P.lastDay >= day(4);
   window.RX_ECONOMY_APP = {
-    sl: ['mRX zaslužiš, ko skuhaš recept do konca (do trikrat na dan) in z dnevnim metom kock.', 'Recepti, filtri in seznami so vedno brezplačni.', 'Zlate kocke so brezplačne po 7 dneh uporabe, zlata kuhinja po 14.', 'Za niz 30 dni kuhanja dobiš 1 💎.'],
-    en: ['You earn mRX by cooking a recipe to the end (up to three a day) and with the daily dice roll.', 'Recipes, filters and lists are always free.', 'Golden dice are free after 7 days of use, the golden kitchen after 14.', 'A 30-day cooking streak gives you 1 💎.'] };
+    sl: ['mRX zaslužiš, ko skuhaš recept do konca (do trikrat na dan) in z dnevnim metom kock.', 'Recepti, filtri in seznami so vedno brezplačni.', 'Zlate kocke so brezplačne po 7 dneh uporabe, zlata kuhinja po 14.', 'Za niz 30 dni kuhanja dobiš 10 💎.'],
+    en: ['You earn mRX by cooking a recipe to the end (up to three a day) and with the daily dice roll.', 'Recipes, filters and lists are always free.', 'Golden dice are free after 7 days of use, the golden kitchen after 14.', 'A 30-day cooking streak gives you 10 💎.'] };
   if (window.RXShop) try {
     SHOP = RXShop.init({ app: 'chefdice', key: 'chefdice_rx1', lang: () => P.lang, walletSrc: window.RX_WALLET_SRC, test: window.RX_TEST,
       theme: { bg: '#fff6ec', head: '#ffe4cc', card: '#fffdfb', dim: '#ffeddc', ink: '#3b2416', soft: '#7a5844', acc: '#ea580c', acci: '#fff', accd: '#a53d06', ok: '#047857' },
